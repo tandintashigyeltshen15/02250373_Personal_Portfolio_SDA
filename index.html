@@ -1,288 +1,365 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>My Portfolio - Tandin Tashi Gyeltshen</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Tailwind CSS CDN -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tandin Tashi Gyeltshen — Portfolio</title>
+
+  <!-- Tailwind CDN (using class strategy for dark mode) -->
+  <script>
+    // Tailwind config for using 'class' dark mode in CDN build
+    tailwind = {
+      config: {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: '#05ebb5',
+              accent: '#19fcbe'
+            }
+          }
+        }
+      }
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    /* Small helper for smooth transitions */
+    .theme-transition {
+      transition: background-color 240ms ease, color 240ms ease, box-shadow 240ms ease;
+    }
+  </style>
 </head>
-<body class="bg-[#1a1414] min-h-screen font-sans relative">
-  <!-- Navbar -->
-  <div class="flex items-center justify-between px-10 pt-8">
-    <div class="text-white font-semibold text-4xl">My portfolio</div>
-    <nav class="space-x-4">
-      <a href="#" class="text-white px-4 py-2 rounded-lg font-medium bg-[#444356] text-lg">Home</a>
-      <a href="#" class="text-white px-4 py-2 rounded-lg font-medium hover:bg-[#333] text-lg">About me</a>
-      <a href="#" class="text-white px-4 py-2 rounded-lg font-medium hover:bg-[#333] text-lg">Contact me</a>
-    </nav>
-</div>
+<body class="bg-[#1a1414] text-white min-h-screen font-sans theme-transition">
 
-  
-  <!-- Main Content -->
-  <div class="flex flex-col md:flex-row items-center justify-between px-10 md:px-24 pt-16 md:pt-24">
-    <!-- Left (Text) -->
-    <div class="max-w-xl">
-      <h2 class="text-white text-2xl font-semibold mb-1">Welcome to my site, I’m</h2>
-      <h1 class="text-white text-4xl md:text-5xl font-bold mb-2">Tandin Tashi Gyeltshen</h1>
-      <h2 class="text-white text-xl mb-4">And I’m a <span class="text-[#19fcbe] font-bold">software engineering student</span></h2>
-      <p class="text-gray-300 mb-2">
-        My name is Tandin Tashi Gyeltshen, and i am currently<br> pursuing B.E in Software Engineering in College of<br> Science and Technology, Bhutan.
-        <span class="text-blue-400 cursor-pointer">See more...</span>
-      </p>
-      <!-- Social Icons -->
-      <div class="flex items-center space-x-7 mt-6 mb-8">
-        <a href="#" class="text-[#05ebb5] border-2 border-[#05ebb5] rounded-full p-3 hover:bg-[#05ebb5] hover:text-black transition"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" class="text-[#05ebb5] border-2 border-[#05ebb5] rounded-full p-3 hover:bg-[#05ebb5] hover:text-black transition"><i class="fab fa-whatsapp"></i></a>
-        <a href="#" class="text-[#05ebb5] border-2 border-[#05ebb5] rounded-full p-3 hover:bg-[#05ebb5] hover:text-black transition"><i class="fab fa-telegram-plane"></i></a>
-        <a href="#" class="text-[#05ebb5] border-2 border-[#05ebb5] rounded-full p-3 hover:bg-[#05ebb5] hover:text-black transition"><i class="fab fa-instagram"></i></a>
-      </div>
-      <!-- Download CV Button -->
-      <a href="#" class="inline-block bg-[#19fcbe] text-black font-semibold px-10 py-3 rounded-2xl text-lg shadow-lg hover:bg-[#12c08a] transition">Download CV</a>
-    </div>
-    <!-- Right (Profile Image) -->
-    <div class="mt-12 md:mt-0 md:ml-20 flex flex-col items-center">
-      <div class="rounded-full border-0 shadow-xl"
-           style="box-shadow:0 0 40px #18f7b5,0 0 30px #19fcbe inset;">
-        <img src="Profile 1.jpg" alt="Profile Photo" class="w-96 h-96 object-cover rounded-full">
+  <!-- DARK MODE & NAV STATE SCRIPT -->
+  <script>
+    (function () {
+      // Persistent theme (dark by default if not set)
+      const stored = localStorage.getItem('theme');
+      if (stored === 'dark' || (!stored && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
 
+  <!-- Header / Navbar -->
+  <header class="w-full bg-transparent sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-5">
+        <!-- Brand -->
+        <a href="#home" class="flex items-center gap-3">
+          <div class="text-2xl font-bold text-white">Tandin Tashi Gyeltshen</div>
+          <span class="hidden sm:inline text-sm text-gray-300">• Software Eng. Student</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-4" aria-label="Primary Navigation">
+          <a class="px-4 py-2 rounded-lg text-white bg-[#444356] text-lg" href="#home">Home</a>
+          <a class="px-4 py-2 rounded-lg hover:bg-[#333] text-lg" href="#about">About</a>
+          <a class="px-4 py-2 rounded-lg hover:bg-[#333] text-lg" href="#education">Education</a>
+          <a class="px-4 py-2 rounded-lg hover:bg-[#333] text-lg" href="#skills">Skills</a>
+          <a class="px-4 py-2 rounded-lg hover:bg-[#333] text-lg" href="#contact">Contact</a>
+        </nav>
+
+        <!-- Mobile Controls -->
+        <div class="flex items-center gap-3">
+          <!-- Dark Mode Toggle -->
+          <button id="themeToggle" aria-label="Toggle dark mode" class="p-2 rounded-full bg-gray-800/40 hover:bg-gray-700/60 theme-transition">
+            <i id="themeIcon" class="fa-solid fa-moon text-[#19fcbe]"></i>
+          </button>
+
+          <!-- Mobile menu button -->
+          <button id="menuBtn" aria-label="Toggle menu" class="md:hidden p-2 rounded-md bg-gray-800/40 hover:bg-gray-700/60 theme-transition">
+            <i class="fa-solid fa-bars text-white"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile nav panel -->
+      <div id="mobileMenu" class="md:hidden hidden pb-4">
+        <nav class="flex flex-col gap-2">
+          <a class="px-4 py-2 rounded-lg text-white bg-[#444356]" href="#home">Home</a>
+          <a class="px-4 py-2 rounded-lg hover:bg-[#333]" href="#about">About</a>
+          <a class="px-4 py-2 rounded-lg hover:bg-[#333]" href="#education">Education</a>
+          <a class="px-4 py-2 rounded-lg hover:bg-[#333]" href="#skills">Skills</a>
+          <a class="px-4 py-2 rounded-lg hover:bg-[#333]" href="#contact">Contact</a>
+        </nav>
       </div>
     </div>
-  </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="home" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- HERO -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <!-- Text -->
+      <div class="order-2 md:order-1">
+        <h2 class="text-lg text-gray-300 mb-2">Welcome to my site, I’m</h2>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">Tandin Tashi Gyeltshen</h1>
+        <p class="text-xl text-white mb-4">I’m a <span class="text-accent font-semibold">software engineering student</span> at College of Science and Technology, Bhutan.</p>
+
+        <p class="text-gray-300 mb-6 max-w-xl">
+          I’m currently pursuing a B.E. in Software Engineering. I enjoy turning ideas into functional projects through code.
+          <span class="text-blue-400 underline cursor-pointer">See more...</span>
+        </p>
+
+        <!-- Social & CTA -->
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="flex gap-3">
+            <a href="#" class="p-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-black transition" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="p-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-black transition" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="p-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-black transition" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#" class="p-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-black transition" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+
+          <a href="#" class="inline-block bg-accent text-black font-semibold px-6 py-3 rounded-2xl text-lg shadow-lg hover:bg-[#12c08a] transition">Download CV</a>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="order-1 md:order-2 flex justify-center md:justify-end">
+        <div class="rounded-full shadow-xl p-0" style="box-shadow:0 0 40px #18f7b5,0 0 30px #19fcbe inset;">
+          <img src="Profile 1.jpg" alt="Tandin Profile" loading="lazy"
+               class="w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 object-cover rounded-full"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="mt-16 bg-white/5 p-6 rounded-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <!-- Left: profile + socials -->
+        <div class="lg:col-span-1 flex flex-col items-center text-center">
+          <img src="Profile.3.jpg" alt="Profile photo" loading="lazy"
+               class="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover ring-4 ring-primary mb-4"/>
+          <h3 class="text-2xl font-semibold">Hello!</h3>
+          <p class="text-gray-300 mt-2 max-w-sm">
+            I’m Tandin — a first-year software engineering student focused on learning programming fundamentals, software design and problem solving.
+          </p>
+
+          <div class="flex gap-3 mt-4">
+            <a class="p-2 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-black transition" href="#" aria-label="Facebook small"><i class="fab fa-facebook-f"></i></a>
+            <a class="p-2 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-black transition" href="#" aria-label="WhatsApp small"><i class="fab fa-whatsapp"></i></a>
+            <a class="p-2 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-black transition" href="#" aria-label="Telegram small"><i class="fab fa-telegram-plane"></i></a>
+            <a class="p-2 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-black transition" href="#" aria-label="Instagram small"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Right: text -->
+        <div class="lg:col-span-2">
+          <h2 class="text-2xl font-bold mb-3">About me</h2>
+          <p class="text-gray-300 mb-4">
+            My name is Tandin Tashi Gyeltshen, and I am currently pursuing B.E in Software Engineering at College of Science and Technology, Bhutan.
+          </p>
+          <p class="text-gray-300 mb-4">
+            I’ve always been fascinated by how a few lines of code can bring an idea to life. As a first-year student, I am focused on learning fundamentals and exploring new technologies.
+          </p>
+          <p class="text-gray-300">
+            My long-term goal is to build meaningful software that improves people’s lives. When I’m not coding, I enjoy exploring tech trends and designing small projects.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="mt-12">
+      <h2 class="text-3xl font-bold text-pink-500 mb-6 text-center">Education</h2>
+      <div class="space-y-6 max-w-4xl mx-auto">
+        <!-- Card -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 bg-white rounded-lg p-4 shadow-md border-l-4 border-pink-500">
+          <img src="Samtengang PS logo.jpg" alt="Samtengang Primary" loading="lazy" class="w-16 h-16 rounded-full"/>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Samtengang Primary School</h3>
+            <p class="text-gray-600">2012 — 2018</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 bg-white rounded-lg p-4 shadow-md border-l-4 border-pink-500">
+          <img src="Samtengang CS logo.jpeg" alt="Samtengang Central" loading="lazy" class="w-16 h-16 rounded-full"/>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Samtengang Central School</h3>
+            <p class="text-gray-600">2019 — 2021</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 bg-white rounded-lg p-4 shadow-md border-l-4 border-pink-500">
+          <img src="Punakha CS logo.jpg" alt="Punakha Central" loading="lazy" class="w-16 h-16 rounded-full"/>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Punakha Central School</h3>
+            <p class="text-gray-600">2023 — 2024</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 bg-white rounded-lg p-4 shadow-md border-l-4 border-pink-500">
+          <img src="CST logo.jpeg" alt="College of Science and Technology" loading="lazy" class="w-16 h-16 rounded-full"/>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">College of Science and Technology</h3>
+            <p class="text-gray-600">Enrolled 2025 — Expected graduation 2029</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS / LANGUAGES / HOBBIES -->
+    <section id="skills" class="mt-12 bg-white/5 p-6 rounded-xl">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Languages + Hobbies -->
+        <div class="space-y-6">
+          <div class="bg-red-200 rounded-lg p-6">
+            <h3 class="text-2xl font-bold text-red-700 mb-3">Languages</h3>
+            <ul class="text-gray-800 space-y-2">
+              <li>✔️ English</li>
+              <li>✔️ Dzongkha</li>
+              <li>✔️ Hindi</li>
+            </ul>
+          </div>
+
+          <div class="bg-red-200 rounded-lg p-6">
+            <h3 class="text-2xl font-bold text-red-700 mb-3">Hobbies</h3>
+            <ul class="text-gray-800 space-y-2">
+              <li>📖 Reading</li>
+              <li>💻 Coding</li>
+              <li>🎨 Artworks</li>
+              <li>🏕️ Trekking</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Skills grid -->
+        <div class="md:col-span-2 bg-red-200 rounded-lg p-6">
+          <h3 class="text-3xl font-bold bg-black text-white inline-block px-4 py-2 rounded mb-6">My Skills</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-6 mt-4">
+            <div class="flex flex-col items-center">
+              <img src="figma.png" alt="Figma" loading="lazy" class="w-20 h-20 rounded-full mb-2 object-cover"/>
+              <span class="font-medium text-gray-800">Figma</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <img src="HTML.jpg" alt="HTML" loading="lazy" class="w-20 h-20 rounded-full mb-2 object-cover"/>
+              <span class="font-medium text-gray-800">HTML</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <img src="CSS.png" alt="CSS" loading="lazy" class="w-20 h-20 rounded-full mb-2 object-cover"/>
+              <span class="font-medium text-gray-800">CSS</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <img src="Python.jpeg" alt="Python" loading="lazy" class="w-20 h-20 rounded-full mb-2 object-cover"/>
+              <span class="font-medium text-gray-800">Python</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <img src="Fusion360.png" alt="Fusion 360" loading="lazy" class="w-20 h-20 rounded-full mb-2 object-cover"/>
+              <span class="font-medium text-gray-800">Fusion 360</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <img src="Coreldraw.png" alt="Corel Draw" loading="lazy" class="w-20 h-20 rounded-full mb-2 object-cover"/>
+              <span class="font-medium text-gray-800">Corel Draw</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="mt-12">
+      <h2 class="text-3xl font-bold mb-6 text-center">Contact me</h2>
+      <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg border-2 border-gray-300 p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- left: image + socials -->
+          <div class="flex flex-col items-center text-center">
+            <img src="Profile.3.jpg" alt="Profile for contact" loading="lazy"
+                 class="w-48 h-48 rounded-full object-cover ring-4 ring-primary mb-4"/>
+            <div class="flex gap-3">
+              <a class="p-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-black transition" href="#"><i class="fab fa-facebook-f"></i></a>
+              <a class="p-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-black transition" href="#"><i class="fab fa-whatsapp"></i></a>
+              <a class="p-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-black transition" href="#"><i class="fab fa-telegram-plane"></i></a>
+              <a class="p-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-black transition" href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <!-- right: form -->
+          <form class="space-y-4" onsubmit="event.preventDefault(); alert('Form submission not configured.');">
+            <div>
+              <label class="block text-gray-700 font-medium mb-1">Name</label>
+              <input type="text" class="w-full px-4 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary" required />
+            </div>
+            <div>
+              <label class="block text-gray-700 font-medium mb-1">Email</label>
+              <input type="email" class="w-full px-4 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary" required />
+            </div>
+            <div>
+              <label class="block text-gray-700 font-medium mb-1">Phone number</label>
+              <input type="tel" class="w-full px-4 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary" />
+            </div>
+            <div>
+              <label class="block text-gray-700 font-medium mb-1">Message</label>
+              <textarea rows="4" class="w-full px-4 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+            </div>
+            <div>
+              <button type="submit" class="bg-primary text-black px-6 py-2 rounded hover:bg-[#04d9a8] transition">Contact me</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-12 text-center text-gray-400">
+      © <span id="year"></span> Tandin Tashi Gyeltshen — Built with ❤️
+    </footer>
+  </main>
+
+  <!-- SCRIPTS: Menu toggle, theme toggle, footer year -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Theme toggle (dark/light) with persistence
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function setTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        if (themeIcon) themeIcon.className = 'fa-solid fa-sun text-yellow-300';
+        document.body.classList.add('bg-gray-900');
+      } else {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        if (themeIcon) themeIcon.className = 'fa-solid fa-moon text-[#19fcbe]';
+        document.body.classList.remove('bg-gray-900');
+      }
+    }
+
+    // initialize icon state
+    (function initializeThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      setTheme(isDark);
+    })();
+
+    themeToggle?.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      setTheme(!isDark);
+    });
+
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- dark theme utilities -->
+  <style>
+    /* Dark mode overrides using Tailwind's 'dark:' utility classes are handled automatically.
+       Add a few extra rules for elements that use custom styles (if needed). */
+    :root { --bg: #1a1414; }
+    .dark body { --bg: #0b0b0b; }
+  </style>
 </body>
 </html>
-
-<section class="p-10 text-center pb-32">
-  <h1 class="text-3xl font-bold mb-4"></h1>
-</section>
-
- <!-- Navbar -->
-<div class="flex items-center justify-between px-10 pt-8">
-  <div class="text-white font-semibold text-4xl">About me</div>
-  <nav class="space-x-4">
-    <a href="#" class="text-white px-4 py-2 rounded-lg font-medium hover:bg-[#333] text-lg">Home</a>
-    <a href="#" class="text-white px-4 py-2 rounded-lg font-medium bg-[#444356] text-lg">About me</a>
-    <a href="#" class="text-white px-4 py-2 rounded-lg font-medium hover:bg-[#333] text-lg">Contact me</a>
-  </nav>
-</div>
-
-
-<div class="mt-10 md:mt-32 md:ml-20 flex flex-col items-start">
-  <div class="rounded-full border-0 shadow-xl"
-       style="box-shadow:0 0 40px #18f7b5,0 0 30px #19fcbe inset;">
-    <img src="Profile 2.jpg" alt="Profile Photo" class="w-96 h-96 object-cover rounded-full">
-  </div>
-</div>
-
-
-<h1 class="text-blue-500 font-bold text-5xl mb-2 max-w-xl ml-auto relative -top-96 -left-8">
-  Hello!
-</h1>
-<p class="text-white text-xl max-w-xl ml-auto mb-4 relative -top-96 -left-8">
-  My name is Tandin Tashi Gyeltshen, and i am <br>
-  currently pursuing B.E in Software Engineering<br>
-  in College of Science and Technology, Bhutan.<br>
-</p>
-
-<p class="text-white text-xl max-w-xl ml-auto mb-4 relative -top-96 -left-8">
-  I’ve always been fascinated by how a few lines<br> of code can bring an idea to life, and that <br>curiosity is what led me to choose this field.<br>
-  As a first-year student, I’m focused on learning <br>the fundamentals of programming, software<br> design, and problem-solving and I enjoy<br> learning new technologies that help me turn<br> ideas into functional projects.
-</p>
-
-<p class="text-white text-xl w-full text-left ml-12 -mt-80 mb-4">
-  I may just be starting out, but I’m eager to grow my skills and learn from every experience that comes my way.My goal is to one<br>
-  day build meaningful software that makes a real difference in people’s lives. When I’m not coding or studying, you’ll probably find<br>
-  me exploring new tech trends, watching tutorials, or brainstorming project ideas that could turn into something exciting. In the future,<br> I hope to contribute to innovative software solutions that make technology more accessible and efficient for everyone.
-</p>
-
-<section class="bg-gradient-to-r from-pink-100 to-white py-12 px-6">
-  <h2 class="text-4xl font-bold text-center text-pink-700 mb-10">EDUCATION</h2>
-
-  <div class="space-y-8 max-w-3xl mx-auto">
-    <!-- Samtengang Primary School -->
-    <div class="flex items-center bg-white shadow-md rounded-lg p-6 border-l-4 border-pink-500">
-      <img src="Samtengang PS logo.jpg" alt="Samtengang Primary School Logo" class="w-16 h-16 rounded-full mr-6">
-      <div>
-        <h3 class="text-2xl font-semibold text-gray-800">Samtengang Primary School</h3>
-        <p class="text-gray-600">Enrolled in the year <span class="font-medium">2012</span></p>
-        <p class="text-gray-600">Completed in the year <span class="font-medium">2018</span></p>
-      </div>
-    </div>
-
-    <!-- Samtengang Central School -->
-    <div class="flex items-center bg-white shadow-md rounded-lg p-6 border-l-4 border-pink-500">
-      <img src="Samtengang CS logo.jpeg" alt="Samtengang Central School Logo" class="w-16 h-16 rounded-full mr-6">
-      <div>
-        <h3 class="text-2xl font-semibold text-gray-800">Samtengang Central School</h3>
-        <p class="text-gray-600">Enrolled in the year <span class="font-medium">2019</span></p>
-        <p class="text-gray-600">Completed in the year <span class="font-medium">2021</span></p>
-      </div>
-    </div>
-
-    <!-- Punakha Central School -->
-    <div class="flex items-center bg-white shadow-md rounded-lg p-6 border-l-4 border-pink-500">
-      <img src="Punakha CS logo.jpg" alt="Punakha Central School Logo" class="w-16 h-16 rounded-full mr-6">
-      <div>
-        <h3 class="text-2xl font-semibold text-gray-800">Punakha Central School</h3>
-        <p class="text-gray-600">Enrolled in the year <span class="font-medium">2023</span></p>
-        <p class="text-gray-600">Completed in the year <span class="font-medium">2024</span></p>
-      </div>
-    </div>
-
-    <!-- College of Science and Technology -->
-    <div class="flex items-center bg-white shadow-md rounded-lg p-6 border-l-4 border-pink-500">
-      <img src="CST logo.jpeg" alt="College of Science and Technology Logo" class="w-16 h-16 rounded-full mr-6">
-      <div>
-        <h3 class="text-2xl font-semibold text-gray-800">College of Science and Technology</h3>
-        <p class="text-gray-600">Enrolled in the year <span class="font-medium">2025</span> as a Software Engineering student</p>
-        <p class="text-gray-600">Expected graduation: <span class="font-medium">2029</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="bg-black-100 py-12 px-6">
-  <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-    
-    <!-- Languages Section -->
-    <div class="bg-red-200 rounded-lg shadow-md p-6">
-      <h2 class="text-3xl font-bold text-red-700 mb-4">Languages</h2>
-      <ul class="space-y-3 text-lg text-gray-800">
-        <li class="flex items-center">
-          <span class="text-black mr-2">✔️</span> English
-        </li>
-        <li class="flex items-center">
-          <span class="text-blue-600 mr-2">✔️</span> Dzongkha
-        </li>
-        <li class="flex items-center">
-          <span class="text-black mr-2">✔️</span> Hindi
-        </li>
-      </ul>
-    </div>
-
-    <!-- Hobbies Section -->
-    <div class="bg-red-200 rounded-lg shadow-md p-6">
-      <h2 class="text-3xl font-bold text-red-700 mb-4">Hobbies</h2>
-      <ul class="space-y-3 text-lg text-gray-800">
-        <li class="flex items-center">
-          <span class="text-2xl mr-2">📖</span> Reading
-        </li>
-        <li class="flex items-center">
-          <span class="text-2xl mr-2">💻</span> Coding
-        </li>
-        <li class="flex items-center">
-          <span class="text-2xl mr-2">🎨</span> Artworks
-        </li>
-        <li class="flex items-center">
-          <span class="text-2xl mr-2">🏕️</span> Trekking
-        </li>
-      </ul>
-    </div>
-
-  </div>
-</section>
-
-<section class="bg-black-100 py-12 px-6">
-  <div class="max-w-5xl mx-auto bg-red-200 rounded-lg shadow-md p-8">
-    <h2 class="bg-black text-white text-3xl font-bold inline-block px-6 py-2 rounded mb-10">My Skills</h2>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 justify-items-center">
-      <!-- Figma -->
-      <div class="flex flex-col items-center">
-        <img src="figma.png" alt="Figma" class="w-32 h-32 rounded-full shadow-md mb-2">
-        <span class="text-lg font-medium text-gray-800">Figma</span>
-      </div>
-
-      <!-- HTML -->
-      <div class="flex flex-col items-center">
-        <img src="HTML.jpg" alt="HTML" class="w-32 h-32 rounded-full shadow-md mb-2">
-        <span class="text-lg font-medium text-gray-800">HTML</span>
-      </div>
-
-      <!-- CSS -->
-      <div class="flex flex-col items-center">
-        <img src="CSS.png" alt="CSS" class="w-32 h-32 rounded-full shadow-md mb-2">
-        <span class="text-lg font-medium text-gray-800">CSS</span>
-      </div>
-
-      <!-- Python -->
-      <div class="flex flex-col items-center">
-        <img src="Python.jpeg" alt="Python" class="w-32 h-32 rounded-full shadow-md mb-2">
-        <span class="text-lg font-medium text-gray-800">Python</span>
-      </div>
-
-      <!-- Fusion 360 -->
-      <div class="flex flex-col items-center">
-        <img src="Fusion360.png" alt="Fusion 360" class="w-32 h-32 rounded-full shadow-md mb-2">
-        <span class="text-lg font-medium text-gray-800">Fusion 360</span>
-      </div>
-
-      <!-- Corel Draw -->
-      <div class="flex flex-col items-center">
-        <img src="Coreldraw.png" alt="Corel Draw" class="w-32 h-32 rounded-full shadow-md mb-2">
-        <span class="text-lg font-medium text-gray-800">Corel Draw</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- Navbar -->
-<div class="flex items-center justify-between px-10 pt-8">
-  <div class="text-white font-semibold text-4xl">Contact me</div>
-  <nav class="space-x-4">
-    <a href="#" class="text-white px-4 py-2 rounded-lg font-medium hover:bg-[#333] text-lg">Home</a>
-    <a href="#" class="text-white px-4 py-2 rounded-lg font-medium hover:bg-[#333] text-lg">About me</a>
-    <a href="#" class="text-white px-4 py-2 rounded-lg font-medium bg-[#444356] text-lg">Contact me</a>
-  </nav>
-</div>
-
-<section class="bg-black py-12 px-6">
-  <div class="max-w-5xl mx-auto bg-white rounded-xl shadow-lg border-2 border-gray-300 p-10">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-      
-      <!-- Profile Image + Social Icons -->
-      <div class="flex flex-col items-center mt-12">
-        <img src="Profile.3.jpg" alt="Profile Photo" class="w-72 h-72 rounded-full shadow-lg mb-8 object-cover ring-4 ring-[#05ebb5]">
-
-        <!-- Social Icons -->
-        <div class="flex items-center space-x-7 mb-8">
-          <a href="#" class="text-[#05ebb5] border-2 border-[#05ebb5] rounded-full p-3 hover:bg-[#05ebb5] hover:text-black transition">
-            <i class="fab fa-facebook-f"></i>
-          </a>
-          <a href="#" class="text-[#05ebb5] border-2 border-[#05ebb5] rounded-full p-3 hover:bg-[#05ebb5] hover:text-black transition">
-            <i class="fab fa-whatsapp"></i>
-          </a>
-          <a href="#" class="text-[#05ebb5] border-2 border-[#05ebb5] rounded-full p-3 hover:bg-[#05ebb5] hover:text-black transition">
-            <i class="fab fa-telegram-plane"></i>
-          </a>
-          <a href="#" class="text-[#05ebb5] border-2 border-[#05ebb5] rounded-full p-3 hover:bg-[#05ebb5] hover:text-black transition">
-            <i class="fab fa-instagram"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Contact Form -->
-      <form class="space-y-4">
-        <div>
-          <label class="block text-gray-700 font-medium mb-1">Name</label>
-          <input type="text" class="w-full px-4 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#05ebb5]">
-        </div>
-        <div>
-          <label class="block text-gray-700 font-medium mb-1">Email</label>
-          <input type="email" class="w-full px-4 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#05ebb5]">
-        </div>
-        <div>
-          <label class="block text-gray-700 font-medium mb-1">Phone number</label>
-          <input type="tel" class="w-full px-4 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#05ebb5]">
-        </div>
-        <div>
-          <label class="block text-gray-700 font-medium mb-1">Message</label>
-          <textarea rows="4" class="w-full px-4 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#05ebb5]"></textarea>
-        </div>
-        <button type="submit" class="bg-[#05ebb5] text-black px-6 py-2 rounded hover:bg-[#04d9a8] transition">Contact me</button>
-      </form>
-    </div>
-  </div>
-</section>
